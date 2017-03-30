@@ -1,9 +1,6 @@
 # Handel
+Welcome to the Handel library! This library provides an easy way for you to deploy applications to AWS without needing to deal with certain time-consuming details.
 
-This Wiki contains the documentation for the Handel library. It contains both user-level documentation for people wanting to use Handel to deploy their applications, as well as detailed documentation for developers wanting to contribute a new service to Handel.
+If you're new to Handel and want to use it to deploy your applications, see the [[User Documentation]] section.
 
-# User Documentation
-TODO
-
-# Contributing Documentation
-TODO
+If you're looking to contribute a new service or make modifications to Handel, see the [[Contributing to Handel]] section. This section will give you details on the design of Handel and the process for contributing a new service.
