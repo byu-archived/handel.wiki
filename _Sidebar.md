@@ -5,5 +5,5 @@
     * [[DynamoDB]]
     * [[ECS]]
     * [[EFS]]
-* [[Contributing Documentation]]
+* [[Contributing to Handel]]
   * [[Design]]
