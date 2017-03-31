@@ -9,3 +9,4 @@
     * [[EFS]]
 * [[Contributing to Handel]]
   * [[Design]]
+  * [[Adding a New Service]]
