@@ -3,6 +3,7 @@
   * [[Tutorial]]
   * [[Handel File]]
   * [[Supported Services]]
+    * [[API Gateway]]
     * [[DynamoDB]]
     * [[ECS]]
     * [[EFS]]
