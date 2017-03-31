@@ -1,8 +1,5 @@
-# Introduction
-This page contains a "Getting Started" tutorial. If you're new to Handel, this is the place to start.
-
 # What is Handel?
-Handel is a library that will help you deploy your application to AWS. Configuring automated provisioning and deployment for your applications in AWS can be very difficult and time-consuming.
+Handel is a library that will help you deploy your application to AWS. Configuring automated provisioning and deployment for your applications in AWS can be very difficult and time-consuming. Handel does as much of the fiddly details of your deployment as it can so that you can focus on just configuring the services you want to use.
 
 As an example, if you want to use the EC2 Container Service (ECS) to run an application, you'll probably need to set up and configure the following resources:
 * ECS Cluster
