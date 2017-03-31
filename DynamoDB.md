@@ -15,3 +15,6 @@ provisioned_throughput:
   read_capcity_units: <number>
   write_capacity_units: <number>
 ```
+
+Updateable parameters:
+None: Updates will take the database out of commission while updating. You must manually change the parameters in DynamoDB at an opportune time for your service.
