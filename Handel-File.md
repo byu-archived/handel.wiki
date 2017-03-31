@@ -16,3 +16,13 @@ environments:
       dependencies:
       - <service name>
 ```
+
+# Limits
+The following limits exist on names in the deploy spec:
+TODO - Convert to Table
+```
+app name: 15 characters
+environment name: 10 characters
+service name: 10 characters
+```
+There may be other service-specific limits. See the [Supported Services] section for information on service-specific limits.
