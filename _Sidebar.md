@@ -1,5 +1,6 @@
 * [[User Documentation]]
-  * [[Getting Started]]
+  * [[Introduction to Handel]]
+  * [[Tutorial]]
   * [[Handel File]]
   * [[Supported Services]]
     * [[DynamoDB]]
