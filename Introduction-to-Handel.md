@@ -1,4 +1,13 @@
 IN PROGRESS
+TODO - Explain why this over manual creation, CloudFormation, Terraform, Apache Brooklyn, etc.
+Valuable reasons this approach is nice
+    -Automated creation keeps free from manual mistakes
+    -Free inter-dependency security (security groups, IAM roles)
+    -Free application wiring (service location)
+    -Opinionated way of doing things (convention over configuration for tagging, etc.)
+    -Quick configuration for services, faster than writing CloudFormation
+
+
 # What is Handel?
 Handel is a library that will help you deploy your application to AWS. Configuring automated provisioning and deployment for your applications in AWS can be very difficult and time-consuming. Handel does as much of the fiddly details of your deployment as it can so that you can focus on just configuring the services you want to use.
 
