@@ -11,7 +11,7 @@ This service takes the following parameters:
 
 | Parmeter | Type | Required | Description |
 | ------------- | ------------- | ------------- | ------------- |
-| api_definition_swagger | string | Yes | The path to the Swagger doc that defines the API. |
+| path_to_code | string | Yes | The path to the directory or artifact where your code resides. |
 | environment_variables | map | No | A set of key/value pairs to set as environment variables on your API. |
 | routing | map | No | A set of key/value pairs to set as environment variables on your API. |
 
