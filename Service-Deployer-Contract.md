@@ -11,7 +11,7 @@ A Handel service is a Javascript module that implements the following contract:
  * @param {ServiceContext} serviceContext - The ServiceContext for the service to check
  * @returns {Array} - 0 or more String error messages
  */
-function check(serviceContext)
+function check(serviceContext) {}
 
 /**
  * Create resources needed for deployment that are also needed for dependency wiring
@@ -20,7 +20,7 @@ function check(serviceContext)
  * @param {ServiceContext} serviceContext - The ServiceContext for the service to check
  * @returns {Promise.<PreDeployContext>} - A Promise of the PreDeployContext results from the pre-deploy
  */
-preDeploy(serviceContext)
+preDeploy(serviceContext) {}
 
 /**
  * Bind two resources from PreDeploy together by performing some wiring action on them. An example * is to add an ingress rule from one security group onto another. Wiring actions may also be
@@ -39,7 +39,7 @@ preDeploy(serviceContext)
  * @param {PreDeployContext} dependentOfPreDeployContext - The PreDeployContext of the service consuming this one
  * @returns {Promise.<BindContext>} - A Promise of the BindContext results from the Bind
  */
-bind(ownServiceContext, ownPreDeployContext, dependentOfServiceContext, dependentOfPreDeployContext)
+bind(ownServiceContext, ownPreDeployContext, dependentOfServiceContext, dependentOfPreDeployContext) {}
 
 /**
  * Deploy the given resource, wiring it up with results from the DeployContexts of services
@@ -51,7 +51,7 @@ bind(ownServiceContext, ownPreDeployContext, dependentOfServiceContext, dependen
  * @param {Array<DeployContext>} dependenciesDeployContexts - The DeployContexts of the services that this one depends on
  * @returns {Promise.<DeployContext>} - A Promise of the DeployContext from this deploy
  */
-deploy(ownServiceContext, ownPreDeployContext, dependenciesDeployContexts)
+deploy(ownServiceContext, ownPreDeployContext, dependenciesDeployContexts) {}
 ```
 See the next section (Service Contract Objects) for information on the parameters and return value types for the methods in this contract.
 
