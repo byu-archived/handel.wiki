@@ -1,6 +1,7 @@
-* [[User Documentation]]
+* [[Getting Started]]
   * [[Introduction to Handel]]
   * [[Tutorial]]
+* [[User Documentation]]
   * [[Handel File]]
   * [[Account Config File]]
   * [[Supported Services]]
