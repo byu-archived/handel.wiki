@@ -2,6 +2,7 @@
   * [[Introduction to Handel]]
   * [[Tutorial]]
   * [[Handel File]]
+  * [[Account Config File]]
   * [[Supported Services]]
     * [[API Gateway]]
     * [[DynamoDB]]
