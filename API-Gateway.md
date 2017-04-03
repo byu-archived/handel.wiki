@@ -2,6 +2,7 @@
 This document contains information about the API Gateway service supported in Handel. This Handel service provisions resources such as API Gateway and Lambda to provide a serverless HTTP application.
 
 # Service Limitations
+### Only Proxy Service
 This service will currently only provision an API that serves as a proxy for a single Lambda function. The API gateway has exactly one handler: 
 ```
 ANY on /{proxy+} # Routes all HTTP methods on any route to a single Lambda.
@@ -9,6 +10,9 @@ ANY on /{proxy+} # Routes all HTTP methods on any route to a single Lambda.
 This means all your routing will have to be done inside the Lambda from the passed-in information.
 
 If there is interest, there could be future support for API gateway specified by a Swagger document with some custom extensions that would allow you to tell what resources should be hosted by which lambdas.
+
+### No VPC Support
+This service does not yet support running the Lambdas inside a VPC. It is easily added, but was not required by any apps thus far.
 
 # Parameters
 This service takes the following parameters:
