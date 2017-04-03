@@ -4,6 +4,10 @@ This page contains information on the contract for service deployers in Handel.
 # Service Contract
 A Handel service is a Javascript module that implements the following contract:
 ```javascript
+const BindContext = require('../../datatypes/bind-context');
+const PreDeployContext = require('../../datatypes/pre-deploy-context');
+const DeployContext = require('../../datatypes/deploy-context');
+
 /**
  * Checks the given service for required parameters and correctness. This provides
  * a fail-fast mechanism for configuration errors before deploy is attempted.
@@ -12,7 +16,7 @@ A Handel service is a Javascript module that implements the following contract:
  * @returns {Array} - 0 or more String error messages
  */
 exports.check = function(serviceContext) {
-    return []; //TODO - NEEDS TO BE IMPLEMENTED
+    return [];
 }
 
 /**
@@ -23,11 +27,7 @@ exports.check = function(serviceContext) {
  * @returns {Promise.<PreDeployContext>} - A Promise of the PreDeployContext results from the pre-deploy
  */
 exports.preDeploy = function(serviceContext) {
-    //TODO - Do we need a security group on this thing?
-    //I don't think you can even attach a security group to a non-VPC lambda, so that would mean
-    //you can't connect services like EFS to this. This brings up the concept that some services
-    //can only consume certain other services. I might need to introduce "consumable", "routable", and "consumed_services"
-    //or something like that to each service so it explicitly says what it supports
+    return Promise.resolve(new PreDeployContext(serviceContext));
 }
 
 /**
@@ -47,7 +47,9 @@ exports.preDeploy = function(serviceContext) {
  * @param {PreDeployContext} dependentOfPreDeployContext - The PreDeployContext of the service consuming this one
  * @returns {Promise.<BindContext>} - A Promise of the BindContext results from the Bind
  */
-exports.bind = function(ownServiceContext, ownPreDeployContext, dependentOfServiceContext, dependentOfPreDeployContext) {}
+exports.bind = function(ownServiceContext, ownPreDeployContext, dependentOfServiceContext, dependentOfPreDeployContext) {
+    return Promise.resolve(new BindContext(ownServiceContext));
+}
 
 /**
  * Deploy the given resource, wiring it up with results from the DeployContexts of services
@@ -59,7 +61,9 @@ exports.bind = function(ownServiceContext, ownPreDeployContext, dependentOfServi
  * @param {Array<DeployContext>} dependenciesDeployContexts - The DeployContexts of the services that this one depends on
  * @returns {Promise.<DeployContext>} - A Promise of the DeployContext from this deploy
  */
-exports.deploy = function(ownServiceContext, ownPreDeployContext, dependenciesDeployContexts) {}
+exports.deploy = function(ownServiceContext, ownPreDeployContext, dependenciesDeployContexts) {
+    return Promise.resolve(new DeployContext(ownServiceContext));
+}
 ```
 See the next section (Service Contract Objects) for information on the parameters and return value types for the methods in this contract.
 
