@@ -64,6 +64,24 @@ exports.bind = function(ownServiceContext, ownPreDeployContext, dependentOfServi
 exports.deploy = function(ownServiceContext, ownPreDeployContext, dependenciesDeployContexts) {
     return Promise.resolve(new DeployContext(ownServiceContext));
 }
+
+/**
+ * The list of output types that this service produces. 
+ * 
+ * If the list is empty, this service cannot be consumed by other resources.
+ * 
+ * Valid list values: environmentVariables, scripts, policies, credentials, securityGroups
+ */
+exports.producedDeployOutputTypes = [];
+
+/**
+ * The list of output types that this service consumes from other dependencies.
+ * 
+ * If the list is empty, this service cannot consume other services.
+ * 
+ * Valid list values: environmentVariables, scripts, policies, credentials, securityGroups
+ */
+exports.consumedDeployOutputTypes = [];
 ```
 See the next section (Service Contract Objects) for information on the parameters and return value types for the methods in this contract.
 
