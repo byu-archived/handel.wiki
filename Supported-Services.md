@@ -6,6 +6,7 @@ This section contains information on the various services supported by Handel. N
 * [[DynamoDB]]
 * [[ECS (Elastic Container Service)]]
 * [[EFS (Elastic File System)]]
+* [[S3]]
 
 # Where is Lambda?
 You may note there is no Lambda services listed in the supported services list. Lambda functions are ephemeral and come into existence when they are invoked. In order to be useful, they are most likely invoked by other services when events are raised. Example services that invoke Lambdas include API Gateway, SNS, S3, etc.
