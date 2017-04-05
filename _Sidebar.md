@@ -9,6 +9,7 @@
     * [[DynamoDB]]
     * [[ECS (Elastic Container Service)]]
     * [[EFS (Elastic File System)]]
+    * [[S3]]
 * [[Contributing to Handel]]
   * [[Design]]
   * [[Service Deployer Contract]]
