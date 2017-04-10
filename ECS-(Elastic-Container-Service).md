@@ -10,13 +10,29 @@ This service also not not currently support the following ECS task features:
 * Task definition options such as specifying an entry point, command, or working directory. These options are available in your Dockerfile and can be specified there.
 
 # Parameters
-TODO - Convert this to table.
-ECS is not fully supported yet. Many parameters are not supported yet.
-
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| bucket_name | string | Yes | | The name of the bucket to create. This name must be globally unique across all AWS accounts, so 'myBucket' will likely be taken. :) |
-| versioning | string | No | suspend | Whether to enable versioning on the bucket. Allowed values: 'enabled', 'disabled' |
+| key_name | string | No | | The name of the EC2 Keypair you wish to use for SSH access to the EC2 instances in your ECS cluster. If you don't specify this, you won't be able to SSH to your instances. |
+| max_mb | string | No | 256 | How many MB of memory you wish to allocate for each container instance of your service. This will be used when calculating how many containers to fit on each host of the instance type you specify |
+| instance_type | string | No | t2.micro | The type of EC2 instance to use for your cluster. A larger instance will fit more task containers on each instance |
+| port_mappings | PortMappings | Yes | The PortMappings element details which ports to map onto the host from your container |
+| environment_variables | EnvironmentVariables | Yes | The EnvironmentVariables element details environment variables you wish to be injected into your application |
+
+### PortMappings element
+The PortMappings element is define by the following schema:
+```yaml
+port_mappings:
+- <port_number>
+```
+<port_number> is a number value from 1 to 65335 detailing which port from the container should be exposed to the host. Since this is a YAML list, you can specify more than one port to map to the host if needed.
+
+### EnvironmentVariables element
+The EnvironmentVariables element is define by the following schema:
+```yaml
+environment_variables:
+  <YOUR_ENV_NAME>: <your_env_value>
+```
+<YOUR_ENV_NAME> is a string that will be the name of the injected environment variable. <your_env_value> is its value. You may specify an arbitrary number of environment variables in this section.
 
 # Example Handel File
 This Handel file shows an ECS service being configured:
