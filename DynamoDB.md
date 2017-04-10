@@ -64,4 +64,4 @@ environments:
 This DynamoDB service does not support updates since it will take the table out of commission when updated.
 
 # Consuming this service
-This service is not consumable by any other service, so you can't reference it in your dependencies for another service.
+TODO
