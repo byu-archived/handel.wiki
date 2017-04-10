@@ -15,8 +15,6 @@ If there is interest, there could be future support for API gateway specified by
 This service does not yet support running the Lambdas inside a VPC. It is easily added, but was not required by any apps thus far.
 
 # Parameters
-This service takes the following parameters:
-
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | path_to_code | string | Yes | | The path to the directory or artifact where your code resides. |
@@ -48,5 +46,5 @@ environments:
         MY_SECOND_VAR: my_second_value
 ```
 
-# Outputs
-TODO
+# Consuming this service
+This service is not consumable by any other service, so you can't reference it in your dependencies for another service.
