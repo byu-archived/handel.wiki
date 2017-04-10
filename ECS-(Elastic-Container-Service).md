@@ -4,6 +4,8 @@ This page contains information about the ECS service supported in Handel. This H
 # Service Limitations
 This service currently uses a model of one ECS service per ECS cluster. It does not support the model of one large cluster with multiple services running on it.
 
+**Auto-scaling up and down is not yet well-supported in this service.**
+
 This service also not not currently support the following ECS task features:
 * User-specified volumes from the EC2 host. You can specify services such as EFS that will mount a volume in your container for you, however.
 * Extra networking items such as manually specifying DNS Servers, DNS Search Domains, and extra hosts in the /etc/hosts file
