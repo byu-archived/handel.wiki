@@ -12,11 +12,11 @@ This service also not not currently support the following ECS task features:
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
+| port_mappings | PortMappings | Yes | | The PortMappings element details which ports to map onto the host from your container |
 | key_name | string | No | | The name of the EC2 Keypair you wish to use for SSH access to the EC2 instances in your ECS cluster. If you don't specify this, you won't be able to SSH to your instances. |
 | max_mb | string | No | 256 | How many MB of memory you wish to allocate for each container instance of your service. This will be used when calculating how many containers to fit on each host of the instance type you specify |
 | instance_type | string | No | t2.micro | The type of EC2 instance to use for your cluster. A larger instance will fit more task containers on each instance |
-| port_mappings | PortMappings | Yes | | The PortMappings element details which ports to map onto the host from your container |
-| environment_variables | EnvironmentVariables | Yes | | The EnvironmentVariables element details environment variables you wish to be injected into your application |
+| environment_variables | EnvironmentVariables | No | | The EnvironmentVariables element details environment variables you wish to be injected into your application |
 
 ### PortMappings element
 The PortMappings element is define by the following schema:
