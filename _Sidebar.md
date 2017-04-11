@@ -10,6 +10,7 @@
     * [[ECS (Elastic Container Service)]]
     * [[EFS (Elastic File System)]]
     * [[S3]]
+    * [[SQS]]
 * [[Contributing to Handel]]
   * [[Design]]
   * [[Service Deployer Contract]]
