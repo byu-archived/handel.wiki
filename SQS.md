@@ -17,8 +17,29 @@ TODO
 # Example Handel File
 This Handel file shows an SQS service being configured:
 ```yaml
-TODO
+version: 1
+
+name: my-sqs-queue
+
+environments:
+  dev:
+    queue:
+      type: sqs
+      queue_type: fifo
+      content_based_deduplication: true
+      delay_seconds: 2
+      max_message_size: 262140
+      message_retention_period: 345601
+      visibility_timeout: 40
 ```
 
 # Consuming this service
-TODO
+This service outputs the following environment variables:
+
+| Environment Variable | Description |
+| ------------- | ------------- |
+| <URL_PREFIX>_QUEUE_NAME | The name of the created queue |
+| <URL_PREFIX>_QUEUE_URL | The HTTPS URL of the created queue |
+| <URL_PREFIX>_QUEUE_ARN | The AWS ARN of the created queue |
+
+The <URL_PREFIX> above is defined as <SERVICE TYPE>\_<APP NAME>\_<ENV NAME>\_<SERVICE NAME>, which values come from the service in your Handel file.
