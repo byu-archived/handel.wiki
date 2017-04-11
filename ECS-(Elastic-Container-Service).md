@@ -19,8 +19,7 @@ This service also not not currently support the following ECS task features:
 | max_mb | string | No | 256 | How many MB of memory you wish to allocate for each container instance of your service. This will be used when calculating how many containers to fit on each host of the instance type you specify |
 | instance_type | string | No | t2.micro | The type of EC2 instance to use for your cluster. A larger instance will fit more task containers on each instance |
 | multi_az | boolean | No | false | Specify whether the service should be required to be multi-AZ. If set to true, you will have at least two EC2 instances provisioned regardless of whether or not your container tasks could fit on a single instance. |
-| https_certificate | string | No | | The name of the HTTPS certificate in AWS Certificate Manager. You must either specify this parameter or explicitly set 'http_only' to 'true' |
-| http_only | boolean | No | false | Specify whether the ALB should listen on HTTP instead of HTTPS. If you don't specify an HTTPS certificate for your ALB, you must explicitly specify this parameter to true. |
+| routing | Routing | No | | The Routing element details what kind of routing you want to your ECS service (if any) |
 | environment_variables | EnvironmentVariables | No | | The EnvironmentVariables element details environment variables you wish to be injected into your application |
 
 ### PortMappings element
@@ -32,12 +31,20 @@ port_mappings:
 <port_number> is a number value from 1 to 65335 detailing which port from the container should be exposed to the host. Since this is a YAML list, you can specify more than one port to map to the host if needed.
 
 ### EnvironmentVariables element
-The EnvironmentVariables element is define by the following schema:
+The EnvironmentVariables element is defined by the following schema:
 ```yaml
 environment_variables:
   <YOUR_ENV_NAME>: <your_env_value>
 ```
 <YOUR_ENV_NAME> is a string that will be the name of the injected environment variable. <your_env_value> is its value. You may specify an arbitrary number of environment variables in this section.
+
+### Routing element
+The Routing element is defined by the following schema:
+```yaml
+routing:
+  type: <http|https>
+  https_certificate # Required if you select https as the routing type
+```
 
 # Example Handel File
 This Handel file shows an ECS service being configured:
