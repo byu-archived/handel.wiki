@@ -6,6 +6,7 @@
   * [[Account Config File]]
   * [[Supported Services]]
     * [[API Gateway]]
+    * [[Beanstalk]]
     * [[DynamoDB]]
     * [[ECS (Elastic Container Service)]]
     * [[EFS (Elastic File System)]]
