@@ -12,6 +12,7 @@
     * [[EFS (Elastic File System)]]
     * [[Lambda]]
     * [[S3]]
+    * [[SNS]]
     * [[SQS]]
 * [[Contributing to Handel]]
   * [[Design]]
