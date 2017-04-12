@@ -1,6 +1,11 @@
 # Introduction
 This document contains information about the Lambda service supported in Handel. This Handel service provisions an Lambda function. You can reference this function in other services as an event consumer, which will invoke the function when events occur.
 
+# Service Limitations
+The following Lambda features are not currently supported in this service:
+* Running Lambdas inside VPCs. 
+* Encrypting environment variables with KMS keys
+
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
