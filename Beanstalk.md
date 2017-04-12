@@ -25,7 +25,7 @@ environment_variables:
 ```yaml
 version: 1
 
-name: my-s3-bucket
+name: my-beanstalk-app
 
 environments:
   dev:
