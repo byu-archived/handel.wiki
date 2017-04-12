@@ -13,6 +13,14 @@ This document contains information about the Beanstalk service supported in Hand
 | max_instances | number | No | 1 | The maximum number of instances that can be in the auto-scale group. |
 | environment_variables | EnvironmentVariables | No |  | Any user-specified environment variables to inject in the application. |
 
+### EnvironmentVariables element
+The EnvironmentVariables element is defined by the following schema:
+```yaml
+environment_variables:
+  <YOUR_ENV_NAME>: <your_env_value>
+```
+<YOUR_ENV_NAME> is a string that will be the name of the injected environment variable. <your_env_value> is its value. You may specify an arbitrary number of environment variables in this section.
+
 # Example Handel File
 ```yaml
 version: 1
