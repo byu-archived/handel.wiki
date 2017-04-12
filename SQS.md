@@ -1,9 +1,6 @@
 # Introduction
 This document contains information about the SQS service supported in Handel. This Handel service provisions an SQS queue for use by your applications.
 
-# Service Limitations
-TODO
-
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
