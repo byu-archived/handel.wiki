@@ -10,6 +10,7 @@
     * [[DynamoDB]]
     * [[ECS (Elastic Container Service)]]
     * [[EFS (Elastic File System)]]
+    * [[Lambda]]
     * [[S3]]
     * [[SQS]]
 * [[Contributing to Handel]]
