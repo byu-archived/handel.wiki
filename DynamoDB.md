@@ -60,8 +60,18 @@ environments:
         write_capacity_units: 6
 ```
 
-# Service Updates
-This DynamoDB service does not support updates since it will take the table out of commission when updated.
+# Depending on this service
+The DynamoDB service outputs the following environment variables:
 
-# Consuming this service
-TODO
+| Environment Variable | Description |
+| ------------- | ------------- |
+| <ENV_PREFIX>_TABLE_NAME | The name of the created DynamoDB table |
+| <ENV_PREFIX>_TABLE_ARN | The ARN of the created DynamoDB table |
+
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
+
+# Events produced by this service
+The DynamoDB service does not currently produce events for other Handel services to consume. Support for events to services such as Lambda is planned to be added in the future.
+
+# Events consumed by this service
+The DynamoDB service does not consume events from other Handel services.
