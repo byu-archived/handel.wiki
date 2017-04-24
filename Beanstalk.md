@@ -1,6 +1,9 @@
 # Introduction
 This document contains information about the Beanstalk service supported in Handel. This Handel service provisions an Elastic Beanstalk application, which consists of an auto-scaling group fronted by an Elastic Load Balancer.
 
+# Service Limitations
+This Handel Beanstalk service does not yet support Docker stack types. Support is planned to be added in the near future.
+
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
