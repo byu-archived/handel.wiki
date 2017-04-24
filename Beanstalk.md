@@ -2,6 +2,7 @@
 This document contains information about the Beanstalk service supported in Handel. This Handel service provisions an Elastic Beanstalk application, which consists of an auto-scaling group fronted by an Elastic Load Balancer.
 
 # Service Limitations
+### No Docker Support
 This Handel Beanstalk service does not yet support Docker stack types. Support is planned to be added in the near future.
 
 # Parameters
@@ -45,5 +46,11 @@ environments:
         MY_INJECTED_VAR: myValue
 ```
 
-# Consuming this service
-This service is not consumable by any other service, so you can't reference it in your dependencies for another service.
+# Depending on this service
+The Beanstalk service cannot be referenced as a dependency for another Handel service
+
+# Events produced by this service
+The Beanstalk service does not produce events for other Handel services to consume.
+
+# Events consumed by this service
+The Beanstalk service does not consume events from other Handel services.
