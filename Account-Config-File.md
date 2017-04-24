@@ -1,7 +1,11 @@
 # Introduction
-This page contains information about the specification of the account configuration file used by Handel. This file contains information such as subnet IDs, AMIs, and other information that is required by many of the service deployers. This file is more difficult to create than a Handel file, as it requires knowledge of VPCs, Subnets, Security Groups, and other pieces of information.
+Handel requires two pieces of information in order to deploy your application:
+* Your handel.yml file that contains your service specification
+* An account configuration YAML file that contains account-level information for things such as VPCs, subnets, etc.
 
-The account config file can be created once for an account by someone with more knowledge of this information. This file can then be shared across all application deployments in that account.
+The account configuration file contains the low-level information that can be shared by all Handel apps deploying to a single account. This file is a bit more tricky to build than your Handel file, as it requires some knowledge of the network topology of your account.
+
+It is best if someone with a knowledge of the account-level network configuration creates this account configuration file. This file can then be shared by all services that deploy in that account.
 
 # Account Config File Specification
 The account config file is a YAML file that must contain the following information:
