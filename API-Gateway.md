@@ -49,5 +49,11 @@ environments:
         MY_SECOND_VAR: my_second_value
 ```
 
-# Consuming this service
-This service is not consumable by any other service, so you can't reference it in your dependencies for another service.
+# Depending on this service
+This Handel service cannot be referenced as a dependency for another Handel service
+
+# Events produced by this service
+This Handel service does not produce events for other Handel services to consume.
+
+# Events consumed by this service
+This Handel service does not consume events from other Handel services.
