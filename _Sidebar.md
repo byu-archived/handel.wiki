@@ -7,7 +7,7 @@
   * [[Account Config File]]
   * [[Service Dependencies]]
   * [[Service Events]]
-  * [[External Handel References]]
+  * [[External Handel Dependencies]]
 * [[Supported Services]]
   * [[API Gateway]]
   * [[Beanstalk]]
