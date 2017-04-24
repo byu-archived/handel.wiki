@@ -50,10 +50,10 @@ environments:
 ```
 
 # Depending on this service
-This Handel service cannot be referenced as a dependency for another Handel service
+The API Gateway service cannot be referenced as a dependency for another Handel service
 
 # Events produced by this service
-This Handel service does not produce events for other Handel services to consume.
+The API Gateway service does not produce events for other Handel services to consume.
 
 # Events consumed by this service
-This Handel service does not consume events from other Handel services.
+The API Gateway service does not consume events from other Handel services.
