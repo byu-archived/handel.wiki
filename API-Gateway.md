@@ -11,6 +11,9 @@ This means all your routing will have to be done inside the Lambda from the pass
 
 If there is interest, there could be future support for API gateway specified by a Swagger document with some custom extensions that would allow you to tell what resources should be hosted by which lambdas.
 
+### No Authorizer Lambdas
+This service doesn't yet support specifying authorizer lambdas.
+
 ### No VPC Support
 This service does not yet support running the Lambdas inside a VPC. It is easily added, but was not required by any apps thus far.
 
