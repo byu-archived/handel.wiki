@@ -45,4 +45,4 @@ The Lambda service does not currently produce events for other Handel services t
 
 # Events consumed by this service
 Lambda can consume events from the following service types:
-* sns
+* SNS
