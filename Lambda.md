@@ -44,5 +44,5 @@ The Lambda service cannot currently be consumed by any other services. It is int
 The Lambda service does not currently produce events for other Handel services to consume.
 
 # Events consumed by this service
-Lambda can consume events from the following service types:
+The Lambda service can consume events from the following service types:
 * SNS
