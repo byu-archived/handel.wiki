@@ -20,8 +20,17 @@ environments:
       performance_mode: general_purpose
 ```
 
-# Updates
-This EFS service does not support updates since the AWS EFS service does not allow for updating mounts once created.
+# Depending on this service
+The EFS service outputs the following environment variables:
 
-# Consuming this service
-TODO
+| Environment Variable | Description |
+| ------------- | ------------- |
+| <ENV_PREFIX>_MOUNT_DIR | The directory on the host where the EFS volume was mounted. |
+
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
+
+# Events produced by this service
+The EFS service does not produce events for other Handel services to consume.
+
+# Events consumed by this service
+The EFS service does not consume events from other Handel services.
