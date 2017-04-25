@@ -15,7 +15,7 @@ This Handel Beanstalk service does not yet support Docker stack types. Support i
 | health_check_url | string | No | / | The URL the ELB should use to check the health of your application. |
 | min_instances | number | No | 1 | The minimum number of instances that can be in the auto-scale group. |
 | max_instances | number | No | 1 | The maximum number of instances that can be in the auto-scale group. |
-| environment_variables | EnvironmentVariables | No |  | Any user-specified environment variables to inject in the application. |
+| environment_variables | [EnvironmentVariables](https://github.com/byu-oit-appdev/handel/wiki/Beanstalk#environmentvariables-element) | No |  | Any user-specified environment variables to inject in the application. |
 
 ### EnvironmentVariables element
 The EnvironmentVariables element is defined by the following schema:
