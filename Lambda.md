@@ -37,5 +37,12 @@ environments:
       path_to_code: .
 ```
 
-# Consuming this service
-This service is not consumable by any other service, so you can't reference it in your dependencies for another service.
+# Depending on this service
+The Lambda service cannot currently be consumed by any other services. It is intended as an event consumer for other services such as SNS.
+
+# Events produced by this service
+The Lambda service does not currently produce events for other Handel services to consume.
+
+# Events consumed by this service
+Lambda can consume events from the following service types:
+* sns
