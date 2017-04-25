@@ -30,8 +30,8 @@ environments:
       visibility_timeout: 40
 ```
 
-# Consuming this service
-This service outputs the following environment variables:
+# Depending on this service
+The SQS service outputs the following environment variables:
 
 | Environment Variable | Description |
 | ------------- | ------------- |
@@ -40,3 +40,10 @@ This service outputs the following environment variables:
 | <URL_PREFIX>_QUEUE_ARN | The AWS ARN of the created queue |
 
 The <URL_PREFIX> above is defined as <SERVICE TYPE>\_<APP NAME>\_<ENV NAME>\_<SERVICE NAME>, which values come from the service in your Handel file.
+
+# Events produced by this service
+The SQS service does not produce events for other Handel services.
+
+# Events consumed by this service
+The SQS service can currently consume events from the following Handel services:
+* SNS
