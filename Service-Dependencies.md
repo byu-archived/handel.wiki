@@ -26,6 +26,8 @@ environments:
 
 Notice that the item in the dependencies list called 'queue' is referring to the service name specified for the SQS queue.
 
+See [[External Handel Dependencies]] for information on the details of external service events configuration.
+
 # Consuming Dependencies
 When you specify a dependency on a service, that service is auto-wired to your application. Any IAM permissions or security groups are taken care of for you.
 
