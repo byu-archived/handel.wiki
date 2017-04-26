@@ -9,7 +9,7 @@ This Handel Beanstalk service does not yet support Docker stack types. Support i
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | path_to_code | string | Yes | | The location of your code to upload to Beanstalk. This can be a directory (which will be zipped up) or a single file (such as a deployable Java WAR file) |
-| solution_stack | string | Yes | | The ElasticBeanstalk solution stack you wish to use. This determines what AMI your application runs on. |
+| solution_stack | string | Yes | | The ElasticBeanstalk solution stack you wish to use. This determines what AMI your application runs on. See [Elastic Beanstalk Supported Platforms](http://docs.aws.amazon.com/elasticbeanstalk/latest/dg/concepts.platforms.html) for the list of solution stacks. |
 | key_name | string | No | None | The name of the EC2 keypair to use for SSH access to the instance. |
 | instance_type | string | No | t2.micro | The EC2 instance type on which your application will run. |
 | health_check_url | string | No | / | The URL the ELB should use to check the health of your application. |
