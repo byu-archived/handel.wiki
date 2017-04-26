@@ -1,20 +1,54 @@
 # Introduction
-Handel allows you to wire up [service dependencies](https://github.com/byu-oit-appdev/handel/wiki/Service-Dependencies) and [service events](https://github.com/byu-oit-appdev/handel/wiki/Service-Events) inside your Handel file. In most cases, this works fine because your entire application often lives inside a single source code repository.
+Handel allows you to wire up [service events](https://github.com/byu-oit-appdev/handel/wiki/Service-Events) inside your Handel file. When your services that produce and consume events all live in the same Handel file, Handel can easily provision and wire these services in the correct order.
 
-In some cases, however, you are writing an application that depends on services owned by another team. For example, many teams use SQS queues to communicate between internal applications. In this case, you often find yourself in situations where you want to depend on an SQS queue that lives in another Handel file in a different repository.
+In some cases, however, you are writing an application that consumes or produces events and depends on other services in another Handel file. For example, you may have another team that has an SNS topic and you want to subscribe to the topic to have a Lambda fire every time a post is made to that topic.
 
 For these use cases, Handel supports specifying external service dependencies on these other services that you don't own.
 
-# External Dependencies Limitations
-When you are creating an application with multiple services that all live in the same Handel file, Handel can order the actions of the deploy such that all services are wired up in the proper order. For example, when Handel goes to deploy a Beanstalk service that depends on an EFS mount, it can do so knowing that all prior security groups have been set up correctly in a previous phase of deployment. 
+# External Dependencies Format
+In an application with all services to produce and consume events in the same Handel file, the event wiring information you provide is just the name of the service you wish to produce events to:
+```
+...
+environments:
+  dev:
+    function:
+      type: lambda
+      ...
+    topic:
+      type: sns
+      event_consumers:
+      - service_name: function
+...
+```
 
-When you use external service dependencies, things become a bit more complicated. Handel no longer controls the entire lifecycle of deployment, because the Handel file you are referencing lives in a different repository and likely has its own deployment pipeline.
+For external service events, you need to provide some more information that tells Handel exactly where the consumer service can be located. The syntax for an external event service name is of the following form:
+```
+https://<your.domain>/<path_to>/handel.yml#appName=<handelAppName>&environmentName=<handelEnvironmentName>&serviceName=<handelServiceToConsume>
+```
 
-To account for this lack of control, using external references requires that you follow a very specific order of deploying and wiring these services together. Using any other order of steps will likely fail. See each of the two sections below for information about the required deploy order.
+In the above syntax, you must provide a valid HTTPS link to your Handel file, and you must additionally tack on hash parameters to provide three pieces of information:
+* The application name inside the Handel file you're referencing
+* The environment name where the service you're referencing lives.
+* The service name of the service in the environment you want to consume.
+
+Handel uses this extra information to obtain information on the deployed service once it has obtained the external Handel file.
+
+# Service Events Deploy Order
+When you are creating an application with multiple services that all live in the same Handel file, Handel can order the actions of the deploy such that all service events are wired up in the proper order. When you use external service events, things become more complicated. Once you are using external service events, Handel no longer controls the entire lifecycle of deployment, because the Handel file you are referencing lives in a different repository and likely has its own deployment pipeline.
+
+To account for this lack of control, using external references requires that you follow a very specific order of deploying and wiring these services together. Using any other order of steps will likely fail.
+
+When using external service events, use exactly this order to initially wire up the services:
+1. Deploy the application that contains the consumer service.
+2. Deploy the application that contains the producer service. Do not add any event consumers on the producer service yet.
+3. Add an explicit allow in the consumer service that allows the producer application to produce events to it. Re-deploy the application
+4. Add an event consumer on the producer service that produces to the consumer application. Re-deploy the application.
+
+After doing these four steps, your external service events will be wired up correctly. See the section below for an example of adding an external service dependency.
 
 # Specifying External Service Events
-To specify external dependencies, you must follow this exact order when initially setting up the external references:
-### 1. Deploy the application that contains the event consumer service
+To specify external service events, you must follow this exact order when initially setting up the external references:
+### 1. Deploy the application that contains the consumer service
 ```
 version: 1
 
@@ -29,7 +63,7 @@ environments:
       runtime: nodejs6.10
 ```
 
-### 2. Deploy the consuming application that contains the event producer service
+### 2. Deploy the application that contains the producer service
 ```
 version: 1
 
@@ -41,7 +75,7 @@ environments:
       type: topic
 ```
 
-### 3. Add explicit allow on the consumer service for the producer service to send events to it and redeploy the app
+### 3. Add an explicit allow in the consumer service that allows the producer application to produce events to it
 ```
 version: 1
 
@@ -57,8 +91,9 @@ environments:
       external_event_producers: # Explicit allow for other apps to send events to me
       - https://raw.githubusercontent.com/byu-oit-appdev/producerrepo/master/handel.yml#appName=myproducer&environmentName=dev&serviceName=topic
 ```
+Note that in the above example we've added the *external_event_producers*, which grants an explicit allow to the external producer service.
 
-### 4. Add external event consumer to the producer service and redeploy the app
+### 4. Add an event consumer on the producer service that produces to the consumer application
 ```
 version: 1
 
@@ -71,3 +106,4 @@ environments:
       event_consumers:
       - service_name: https://raw.githubusercontent.com/byu-oit-appdev/consumerrepo/master/handel.yml#appName=myconsumer&environmentName=dev&serviceName=function
 ```
+Note that in the above example we've added the *event_consumers*, which sets up the topic to produce events to the consumer Lambda service.
