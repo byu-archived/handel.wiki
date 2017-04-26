@@ -8,6 +8,7 @@
   * [[Service Dependencies]]
   * [[Service Events]]
   * [[External Handel Dependencies]]
+  * [[External Handel Service Events]]
 * [[Supported Services]]
   * [[API Gateway]]
   * [[Beanstalk]]
