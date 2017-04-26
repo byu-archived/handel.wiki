@@ -41,9 +41,41 @@ environments:
       type: beanstalk
       path_to_code: .
       solution_stack: 64bit Amazon Linux 2016.09 v4.0.1 running Node.js
+```
+
+### 3. Add an explicit allow in the service dependency that allows it to be consumed externally and re-deploy the application
+Note the example below the *external_dependent_services* has been added.
+```
+version: 1
+
+name: external-dependency
+
+environments:
+  dev:
+    queue:
+      type: sqs
+      external_dependent_services: # Explicit allow for other apps to consume me
+      - https://raw.githubusercontent.com/byu-oit-appdev/myrepo/master/handel.yml#appName=my-app&environmentName=dev&serviceName=webapp
+
+```
+
+
+### 4. Add an external dependency in the service to consume the external service and re-deploy the application.
+Note the example below the *dependencies* with the external reference has been added.
+```
+version: 1
+
+name: my-app
+
+environments:
+  dev:
+    webapp:
+      type: beanstalk
+      path_to_code: .
+      solution_stack: 64bit Amazon Linux 2016.09 v4.0.1 running Node.js
       dependencies:
-      - https://raw.githubusercontent.com/byu-oit-appdev/myrepo/master/handel.yml#appName=external-dependency&environmentName=dev&serviceName=queue
-``` 
+      - https://raw.githubusercontent.com/byu-oit-appdev/externalrepo/master/handel.yml#appName=external-dependency&environmentName=dev&serviceName=queue
+```
 
 # Specifying External Service Events
 To specify external dependencies, you must follow this exact order when initially setting up the external references:
