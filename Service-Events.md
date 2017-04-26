@@ -20,4 +20,4 @@ environments:
       type: sqs
 ```
 
-When you specify event consumers in your producer service, you don't need to specify anything on the consumer services. They will be automatically wired appropriately to the producer service in which you specified them as consumers. The exception to this is when you are using external service dependencies from another application in a different repository. See [[External Handel Dependencies]] for information on the details of external service events configuration.
+When you specify event consumers in your producer service, you don't need to specify anything on the consumer services. They will be automatically wired appropriately to the producer service in which you specified them as consumers. The exception to this is when you are using external service dependencies from another application in a different repository. See [[External Handel Service Events]] for information on the details of external service events configuration.
