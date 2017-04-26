@@ -80,9 +80,13 @@ environments:
 # Specifying External Service Events
 To specify external dependencies, you must follow this exact order when initially setting up the external references:
 ### 1. Deploy the application that contains the event consumer service
-TODO 
+TODO
 
 ### 2. Deploy the consuming application that contains the event producer service
 TODO
 
-### 3. Add explicit allow for 
+### 3. Add explicit allow on the consumer service for the producer service to send events to it and redeploy the app
+TODO
+
+### 4. Add external event consumer to the producer service and redeploy the app
+TODO
