@@ -19,7 +19,3 @@
   * [[S3]]
   * [[SNS]]
   * [[SQS]]
-* [[Contributing to Handel]]
-  * [[Design]]
-  * [[Service Deployer Contract]]
-  * [[Adding a New Service]]
