@@ -1,0 +1,1 @@
+This section contains information on more advanced Handel concepts. You do not need to read this information to be a regular user of Handel. If you do need to do things like reference external services in other Handel applications, this section contains information that will help you with that.
