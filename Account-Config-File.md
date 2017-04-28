@@ -7,6 +7,9 @@ The account configuration file contains the low-level information that can be sh
 
 It is best if someone with a knowledge of the account-level network configuration creates this account configuration file. This file can then be shared by all services that deploy in that account.
 
+# Defining Your Own Account Config File
+It's best if you can find someone with a good knowledge of VPCs to help define your account config file. If you don't have a person like that, see the [[Tutorial: Creating a Handel App]] page for a tutorial on setting up prerequisite resources and specifying your own account config file.
+
 # Account Config File Specification
 The account config file is a YAML file that must contain the following information:
 ```yaml
