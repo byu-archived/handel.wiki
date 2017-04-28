@@ -7,7 +7,7 @@ For these use cases, Handel supports specifying external service dependencies on
 
 # External Dependencies Format
 In an application with dependencies in the same Handel file, the dependency information you provide is just the name of the service you wish to depend on:
-```
+```yaml
 ...
 environments:
   dev:
@@ -49,7 +49,7 @@ This section shows an example of following the series of steps in the section ab
 
 ### 1. Deploy the external application
 In this example, we have an SQS queue in an external service that our service will depend on.
-```
+```yaml
 version: 1
 
 name: external-dependency
@@ -62,7 +62,7 @@ environments:
 
 ### 2. Deploy the consuming application
 In this example, we have a Beanstalk service that will depend on the external SQS queue.
-```
+```yaml
 version: 1
 
 name: my-app
@@ -77,7 +77,7 @@ environments:
 *Note that the above configuration does not yet add an external dependency. That must come later.* 
 
 ### 3. Add an explicit allow in the consumed service
-```
+```yaml
 version: 1
 
 name: external-dependency
@@ -92,7 +92,7 @@ environments:
 Note in the example above the *external_dependent_services* has been added.
 
 ### 4. Add an external dependency in the consuming service.
-```
+```yaml
 version: 1
 
 name: my-app
