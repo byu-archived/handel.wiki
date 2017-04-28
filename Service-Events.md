@@ -24,6 +24,6 @@ environments:
 
 When you specify event consumers in your producer service, you don't need to specify anything on the consumer services. They will be automatically wired appropriately to the producer service in which you specified them as consumers. 
 
-Note: Not all services may produce events, and not all services may consume events. You will get an error if you try to specify a producer or consumer service that don't support events.
+**Note: Not all services may produce events, and not all services may consume events.** You will get an error if you try to specify a producer or consumer service that don't support events.
 
 See [[External Handel Service Events]] if you need to produce or consume events from another application's Handel file.
