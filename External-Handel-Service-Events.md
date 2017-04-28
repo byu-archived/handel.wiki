@@ -7,7 +7,7 @@ For these use cases, Handel supports specifying external service dependencies on
 
 # External Dependencies Format
 In an application with all services to produce and consume events in the same Handel file, the event wiring information you provide is just the name of the service you wish to produce events to:
-```
+```yaml
 ...
 environments:
   dev:
@@ -49,7 +49,7 @@ After doing these four steps, your external service events will be wired up corr
 # Specifying External Service Events
 To specify external service events, you must follow this exact order when initially setting up the external references:
 ### 1. Deploy the application that contains the consumer service
-```
+```yaml
 version: 1
 
 name: myconsumer
@@ -64,7 +64,7 @@ environments:
 ```
 
 ### 2. Deploy the application that contains the producer service
-```
+```yaml
 version: 1
 
 name: myproducer
@@ -76,7 +76,7 @@ environments:
 ```
 
 ### 3. Add an explicit allow in the consumer service that allows the producer application to produce events to it
-```
+```yaml
 version: 1
 
 name: myconsumer
@@ -94,7 +94,7 @@ environments:
 Note that in the above example we've added the *external_event_producers*, which grants an explicit allow to the external producer service.
 
 ### 4. Add an event consumer on the producer service that produces to the consumer application
-```
+```yaml
 version: 1
 
 name: myproducer
