@@ -1,2 +1,2 @@
 # Handel Basics
-TODO
+This section contains information on basic concepts in Handel. You will need to know about these concepts in order to use Handel effectively, so it is recommended to read the pages in this section.
