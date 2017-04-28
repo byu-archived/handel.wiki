@@ -28,7 +28,7 @@ environments:
 
 Handel will inject environment variables in the Beanstalk application for the SQS queue, such as the queue's ARN, name, and URL. You can read these environment variables when you are writing code to communicate with the queue.
 
-### Environment Variable Prefix
+# Environment Variable Prefix
 Every environment variable injected by Handel for service dependencies has a common prefix in the environment variable name. 
 
 This URL prefix is defined with the following structure:
@@ -43,7 +43,8 @@ environment_name = "dev"
 service_name = "queue"
 ```
 
-Note: All Handel injected environment variables will be all upper-cased, with dashes converted to underscores. In the above example, the Beanstalk application would need to use the following prefix for the SQS queue:
+### Important Note
+All Handel injected environment variables will be all upper-cased, with dashes converted to underscores. In the above example, the Beanstalk application would need to use the following prefix for the SQS queue:
 ```
 SQS_BEANSTALK_EXAMPLE_DEV_QUEUE 
 ```
