@@ -68,7 +68,7 @@ The DynamoDB service outputs the following environment variables:
 | <ENV_PREFIX>_TABLE_NAME | The name of the created DynamoDB table |
 | <ENV_PREFIX>_TABLE_ARN | The ARN of the created DynamoDB table |
 
-The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Consuming Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Consuming-Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
 
 # Events produced by this service
 The DynamoDB service does not currently produce events for other Handel services to consume. Support for events to services such as Lambda is planned to be added in the future.
