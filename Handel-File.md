@@ -20,7 +20,7 @@ environments:
 # Terminology
 Handel uses the following terminology in the context of the Handel file
 # Application
-The 'application' is the entirety of all the resources specified in your Handel file. This application is composed of one or more 'environments'.
+In Handel, an 'application' is a logical container for of all the resources specified in your Handel file. This application is composed of one or more 'environments'.
 
 # Environment
 An 'environment' is a collection of one or more AWS services that form a single unit intended for use together. This construct allows you to have multiple instances of your application running in different configurations. 
