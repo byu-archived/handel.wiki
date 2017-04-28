@@ -5,7 +5,7 @@ In some cases, however, you are writing an application that depends on services 
 
 For these use cases, Handel supports specifying external service dependencies on these other services that you don't own.
 
-**Note: This process is more complicated than using regular internal references.** It is recommended to have your whole application live in a single repository when possible.
+**Note: This process is more complicated than using regular internal dependencies.** It is recommended to have your whole application live in a single repository when possible.
 
 # External Dependencies Format
 In an application with dependencies in the same Handel file, the dependency information you provide is just the name of the service you wish to depend on:
@@ -23,7 +23,7 @@ environments:
 ...
 ```
 
-For external dependencies, you need to provide some more information that tells Handel exactly where the service can be located. The syntax for an external reference is of the following form:
+For external dependencies, you need to provide some more information that tells Handel exactly where the service can be located. The syntax for an external dependency is of the following form:
 ```
 https://<your.domain>/<path_to>/handel.yml#appName=<handelAppName>&environmentName=<handelEnvironmentName>&serviceName=<handelServiceToConsume>
 ```
@@ -108,4 +108,4 @@ environments:
       dependencies:
       - https://raw.githubusercontent.com/byu-oit-appdev/externalrepo/master/handel.yml#appName=external-dependency&environmentName=dev&serviceName=queue
 ```
-Note in the example above the *dependencies* has been added with the external reference.
+Note in the example above the *dependencies* has been added with the external dependency.
