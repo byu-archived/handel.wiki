@@ -25,7 +25,7 @@ This service outputs the following environment variables:
 | <URL_PREFIX>_TOPIC_ARN | The AWS ARN of the created topic |
 | <URL_PREFIX>_TOPIC_NAME | The name of the created topic |
 
-The <URL_PREFIX> above is defined as <SERVICE TYPE>\_<APP NAME>\_<ENV NAME>\_<SERVICE NAME>, which values come from the service in your Handel file.
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Consuming Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Consuming-Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
 
 # Events produced by this service
 The SNS service currently produces events for the following services types:
