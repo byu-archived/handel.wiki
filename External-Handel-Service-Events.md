@@ -5,6 +5,8 @@ In some cases, however, you are writing an application that consumes or produces
 
 For these use cases, Handel supports specifying external service dependencies on these other services that you don't own.
 
+**Note: This process is more complicated than using regular internal service events.** It is recommended to have your whole application live in a single repository when possible.
+
 # External Dependencies Format
 In an application with all services to produce and consume events in the same Handel file, the event wiring information you provide is just the name of the service you wish to produce events to:
 ```yaml
@@ -34,11 +36,9 @@ In the above syntax, you must provide a valid HTTPS link to your Handel file, an
 Handel uses this extra information to obtain information on the deployed service once it has obtained the external Handel file.
 
 # Service Events Deploy Order
-When you are creating an application with multiple services that all live in the same Handel file, Handel can order the actions of the deploy such that all service events are wired up in the proper order. When you use external service events, things become more complicated. Once you are using external service events, Handel no longer controls the entire lifecycle of deployment, because the Handel file you are referencing lives in a different repository and likely has its own deployment pipeline.
+When you use external service events, Handel does not control the entire deployment lifecycle in a single pipeline, so it can't enforce exact ordering. When using external service events, the burden is on your to do things in the correct order.
 
-To account for this lack of control, using external references requires that you follow a very specific order of deploying and wiring these services together. Using any other order of steps will likely fail.
-
-When using external service events, use exactly this order to initially wire up the services:
+When initially setting up external service events, you must do things in exactly the following order:
 1. Deploy the application that contains the consumer service.
 2. Deploy the application that contains the producer service. Do not add any event consumers on the producer service yet.
 3. Add an explicit allow in the consumer service that allows the producer application to produce events to it. Re-deploy the application
