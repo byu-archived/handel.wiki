@@ -1,9 +1,32 @@
-# Consuming Dependencies
-When you specify a dependency on a service, that service is auto-wired to your application. Any IAM permissions or security groups are taken care of for you.
+# Introduction
+When you specify a dependency on a service using [[Service Dependencies]], that service is auto-wired to your application. This page contains information about how you can consume those injected dependencies in your application code to actually communicate with these services.
 
-In addition to this security wiring, Handel will inject environment variables into the consuming service for each service that it depends on. These variables provide information about the created service that tell you information such as where to find the service and how to communicate with it. 
+# Consuming Service Dependencies
+When Handel wires services together securely, it will inject environment variables into the consuming service for each service that it depends on. These environment variables provide information about the created service that tell you information such as where to find the service and how to communicate with it. 
 
-In the above example, Handel will inject information such as the SQS Queue URL into the Beanstalk service as an environment variable.
+The following Handel file defines a Beanstalk service that depends on an SQS queue:
+```yaml
+version: 1
+
+name: beanstalk-example
+
+environments:
+  dev:
+    webapp:
+      type: beanstalk
+      path_to_code: .
+      solution_stack: 64bit Amazon Linux 2016.09 v4.0.1 running Node.js
+      instance_type: t2.micro
+      health_check_url: /
+      min_instances: 1
+      max_instances: 1
+      dependencies:
+      - queue
+    queue:
+      type: sqs
+```
+
+Handel will inject environment variables in the Beanstalk application for the SQS queue, such as the queue's ARN, name, and URL. You can read these environment variables when you are writing code to communicate with the queue.
 
 ### Environment Variable Prefix
 Every environment variable injected by Handel for service dependencies has a common prefix in the environment variable name. 
