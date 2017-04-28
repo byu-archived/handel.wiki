@@ -8,6 +8,7 @@
   * [[Service Dependencies]]
   * [[Consuming Service Dependencies]]
   * [[Service Events]]
+* [[Advanced Handel]]
   * [[External Handel Dependencies]]
   * [[External Handel Service Events]]
 * [[Supported Services]]
