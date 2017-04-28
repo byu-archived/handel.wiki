@@ -5,7 +5,7 @@ Many AWS services are able to send *events* to other AWS services. For example, 
 To configure service events on a particular Handel service, add an 'event_consumers' list in your producer service definition. This list contains information about the services that will be consuming events from that producer service.
 
 The following example shows an SNS topic specifying producing events to an SQS queue:
-```
+```yaml
 version: 1
 
 name: sns-events-example
