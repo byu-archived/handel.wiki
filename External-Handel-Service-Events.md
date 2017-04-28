@@ -7,7 +7,7 @@ For these use cases, Handel supports specifying external service dependencies on
 
 **Note: This process is more complicated than using regular internal service events.** It is recommended to have your whole application live in a single repository when possible.
 
-# External Dependencies Format
+# External Service Events Format
 In an application with all services to produce and consume events in the same Handel file, the event wiring information you provide is just the name of the service you wish to produce events to:
 ```yaml
 ...
@@ -44,7 +44,7 @@ When initially setting up external service events, you must do things in exactly
 3. Add an explicit allow in the consumer service that allows the producer application to produce events to it. Re-deploy the application
 4. Add an event consumer on the producer service that produces to the consumer application. Re-deploy the application.
 
-After doing these four steps, your external service events will be wired up correctly. See the section below for an example of adding an external service dependency.
+After doing these four steps, your external service events will be wired up correctly. See the section below for an example of adding external service events.
 
 # Specifying External Service Events
 To specify external service events, you must follow this exact order when initially setting up the external references:
