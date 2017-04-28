@@ -39,7 +39,7 @@ The SQS service outputs the following environment variables:
 | <URL_PREFIX>_QUEUE_URL | The HTTPS URL of the created queue |
 | <URL_PREFIX>_QUEUE_ARN | The AWS ARN of the created queue |
 
-The <URL_PREFIX> above is defined as <SERVICE TYPE>\_<APP NAME>\_<ENV NAME>\_<SERVICE NAME>, which values come from the service in your Handel file.
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Consuming Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Consuming-Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
 
 # Events produced by this service
 The SQS service does not produce events for other Handel services.
