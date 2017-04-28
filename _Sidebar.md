@@ -1,5 +1,4 @@
 * [[Getting Started]]
-  * [[Motivation]]
   * [[Handel vs. CloudFormation]]
   * [[Tutorial - Creating Your Account Config File]]
   * [[Tutorial - Creating a Handel App]]
