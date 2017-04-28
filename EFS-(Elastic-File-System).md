@@ -27,7 +27,7 @@ The EFS service outputs the following environment variables:
 | ------------- | ------------- |
 | <ENV_PREFIX>_MOUNT_DIR | The directory on the host where the EFS volume was mounted. |
 
-The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
+The <URL_PREFIX> is a consistent prefix applied to all information injected for service dependencies.  See the [Consuming Service Dependencies](https://github.com/byu-oit-appdev/handel/wiki/Consuming-Service-Dependencies#environment-variable-prefix) page for information about the structure of this prefix.
 
 # Events produced by this service
 The EFS service does not produce events for other Handel services to consume.
