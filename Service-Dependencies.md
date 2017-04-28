@@ -3,7 +3,7 @@ One of the key features of Handel is being able to configure an AWS service such
 
 # Specifying Dependencies
 To specify a dependency on a service, add a 'dependencies' list in your service definition with the list values being the service names of the services you wish to consume. The following example shows a Beanstalk service specifying a dependency on an SQS queue:
-```
+```yaml
 version: 1
 
 name: beanstalk-example
