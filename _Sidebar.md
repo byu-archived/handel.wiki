@@ -6,6 +6,7 @@
   * [[Handel File]]
   * [[Account Config File]]
   * [[Service Dependencies]]
+  * [[Consuming Service Dependencies]]
   * [[Service Events]]
   * [[External Handel Dependencies]]
   * [[External Handel Service Events]]
