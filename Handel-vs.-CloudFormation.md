@@ -5,8 +5,7 @@ This page contains information comparing CloudFormation to Handel.
 CloudFormation is one of the most popular ways to deploy applications to AWS. It is an extremely flexible tool that allows you great control over how you wire up applications. That flexibility comes at the cost of complexity. You need to learn quite a bit before you can ever deploy your first production-quality application.
 
 Here is an example CloudFormation template that creates a Beanstalk server and wires it up with an S3 bucket, a DynamoDB table, and an SQS queue:
-```
----
+```yaml
 AWSTemplateFormatVersion: '2010-09-09'
 Description: Beanstalk application with SQS queue, S3 bucket, and DynamoDB table
 
