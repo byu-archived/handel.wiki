@@ -14,6 +14,7 @@
 * [[Supported Services]]
   * [[API Gateway]]
   * [[Beanstalk]]
+  * [[CloudWatch Events]]
   * [[DynamoDB]]
   * [[ECS (Elastic Container Service)]]
   * [[EFS (Elastic File System)]]
