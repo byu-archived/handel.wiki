@@ -37,6 +37,9 @@ environments:
       path_to_code: .
 ```
 
+# Running a scheduled Lambda
+To run a scheduled Lambda, you can use this service in conjunction with the CloudWatch Events service. See the [example](https://github.com/byu-oit-appdev/handel/wiki/CloudWatch-Events#example-handel-file) on the CloudWatch Events service for details on how to do this.
+
 # Depending on this service
 The Lambda service cannot currently be consumed by any other services. It is intended as an event consumer for other services such as SNS.
 
