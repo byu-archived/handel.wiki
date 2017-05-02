@@ -9,7 +9,7 @@ The following Lambda features are not currently supported in this service:
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| path_to_code | string | Yes | | The location of your code to upload to Beanstalk. This can be a directory (which will be zipped up) or a single file (such as a deployable Java WAR file) |
+| path_to_code | string | Yes | | The location of your code to upload to Lambda. This can be a directory (which will be zipped up) or a single file (such as a deployable Java WAR file) |
 | handler | string | Yes | | The handler function in your code that is the entry-point to the Lambda. |
 | runtime | string | Yes | | The Lambda runtime that will execute your code |
 | memory | string | No | 128 | The amount of memory to allocate for your function |
