@@ -9,9 +9,9 @@ The following Lambda features are not currently supported in this service:
 # Parameters
 | Parameter | Type | Required | Default | Description |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| path_to_code | string | Yes | | The location of your code to upload to Lambda. This can be a directory (which will be zipped up) or a single file (such as a deployable Java WAR file or pre-existing [zip file](https://www.google.com/search?q=aws+lambda+zip+deployment+package) |
+| path_to_code | string | Yes | | The location of your code to upload to Lambda. This can be a directory (which will be zipped up) or a single file (such as a deployable Java WAR file or pre-existing [zip file](https://www.google.com/search?q=aws+lambda+zip+deployment+package)) |
 | handler | string | Yes | | The [handler function](https://www.google.com/search?q=aws+lambda+handler) in your code that is the entry-point to the Lambda. |
-| runtime | string | Yes | | The [Lambda runtime](http://docs.aws.amazon.com/lambda/latest/dg/API_CreateFunction.html#SSS-CreateFunction-request-Runtime that will execute your code |
+| runtime | string | Yes | | The [Lambda runtime](http://docs.aws.amazon.com/lambda/latest/dg/API_CreateFunction.html#SSS-CreateFunction-request-Runtime) that will execute your code |
 | memory | string | No | 128 | The [amount of memory](http://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-function.html#cfn-lambda-function-memorysize) to allocate for your function |
 | timeout | string | No | 3 | The timeout in seconds for your function. Max 300 |
 | environment_variables | EnvironmentVariables | No | | Any environment variables you want to inject into your code. |
