@@ -14,8 +14,8 @@ The Deploy Lifecycle consists of the following phases:
 1. Check
 2. PreDeploy
 3. For each level:
-  1. Bind
-  2. Deploy
+   1. Bind
+   2. Deploy
 5. ConsumeEvents
 6. ProduceEvents
 
