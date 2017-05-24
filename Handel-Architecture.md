@@ -41,7 +41,7 @@ The Check lifecycle uses the following phase:
 ## Service Deployers
 The Phases in a Lifecycle interact with methods in *Service Deployers*. Each Handel service is implemented by a single Service Deployer.
 
-Each service deployer implements a contract that is called by the Phases in a Lifecycle. See [[Creating-a-New-Service-Deployer]] for information on the Service Deployer contract.
+Each service deployer implements a contract that is called by the Phases in a Lifecycle. See [[Creating a New Service Deployer]] for information on the Service Deployer contract.
 
 For example, when the *Deploy* phase executes for an EFS service, the phase calls the *deploy* method in the EFS Service Deployer
 
