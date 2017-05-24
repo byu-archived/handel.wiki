@@ -1,4 +1,4 @@
 Introduction
 TODO - Document architecture of library.
 
-[[/images/handel-architecture]]
+[[/images/handel-architecture.jpg]]
