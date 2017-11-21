@@ -18,9 +18,10 @@ In order to implement a Service Deployer, you must export methods in the deploye
  * a fail-fast mechanism for configuration errors before deploy is attempted.
  *
  * @param {ServiceContext} serviceContext - The ServiceContext for the service to check
+ * @param {Array<ServiceContext>} dependenciesServiceContexts - The service contexts of the service's dependencies (if any).
  * @returns {Array} - 0 or more String error messages
  */
-exports.check = function (serviceContext) { }
+exports.check = function (serviceContext, dependenciesServiceContexts) { }
 
 
 /**
