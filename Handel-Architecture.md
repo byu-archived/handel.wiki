@@ -2,7 +2,7 @@
 This document contains information on the architecture of the Handel library.
 
 # Handel Architecture
-The following diagram describes the architecture of Handel:
+The following simple layer diagram describes the architecture of Handel:
 
 [[/images/handel-architecture.jpg]]
 
@@ -45,5 +45,5 @@ Each service deployer implements a contract that is called by the Phases in a Li
 
 For example, when the *Deploy* phase executes for an EFS service, the phase calls the *deploy* method in the EFS Service Deployer
 
-## Supporting Modules
-In addition to Lifecycles, Phases, and Service Deployers, there are some supporting modules used by multiple layers of the library. For example, there is an account config module that the library can use to obtain information from the account config file provided to Handel.
+## Deployer Common Modules
+Service deployers share a lot of common functionality, such as creating and updating CloudFormation templates, uploading files to S3, etc. Handel has several common modules used by multiple service deployers to support these shared activities.
