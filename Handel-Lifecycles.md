@@ -1,24 +1,34 @@
 # Introduction
 This document contains information about how lifecycles execute when Handel runs.
 
-Each *Lifecycle* consists of a series of *Phases* that execute in order. These Phases are woven together a bit during deploy of an application that contains more than one service.
+Each *Lifecycle* consists of a series of *Phases* that execute in order. Some of the phases require multiple executions for each *dependency level* when there are multiple services that depend on each other.
 
 # The Dependency Graph
 In order to deploy correctly, Handel must first deploy the services that are depended on by other services. For example, if a Beanstalk service uses an EFS mount, the EFS mount must be deployed first in order for Beanstalk to deploy successfully.
 
 This means Handel must calculate a dependency graph during the lifecycles, which help it know which services need to be deployed first. It calculates a *leveled* dependency graph, where each service in a level *n* depends on one or more services in the level *n-1*. Services in *level 0* are ones that don't depend on any services.
 
+Once this graph is calculated, it is used to execute the *Bind* and *Deploy* phases for services on each level.
+
+# Parallel Execution
+Many of the phase types execute their service deployer actions in parallel. For example, the *Check* phase executes check on all the service definitions in parallel. Wherever Handel can safely do so, it executes actions in parallel. Some phase types, such as the *ConsumeEvents* phase, need to be executed sequentially due to potential race conditions when modifying the same resource.
+
 # Deploy Lifecycle
 The Deploy Lifecycle consists of the following phases:
 
 1. Check
 2. PreDeploy
-3. For each level:
+3. For each dependency level:
    1. Bind
    2. Deploy
 5. ConsumeEvents
 6. ProduceEvents
 
+The following sequence diagram illustrates the above steps graphically:
+
+[[/images/handel-deploy-lifecycle-sequence.jpg]]
+
+## Lifecycle Example
 Consider the follwoing Handel application:
 
 ```yaml
