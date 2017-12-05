@@ -29,7 +29,7 @@ The following sequence diagram illustrates the above steps graphically:
 [[/images/handel-deploy-lifecycle-sequence.jpg]]
 
 ## Lifecycle Example
-Consider the follwoing Handel application:
+Consider the following Handel application:
 
 ```yaml
 version: 1
