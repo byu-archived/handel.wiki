@@ -4,7 +4,7 @@
 # Process
 To implement a new service deployer, do the following:
 
-1. Create a new directory at ```lib/services/<service_type>```, where <service_type> is the 'type' element that will be used for the service in the Handel file. For example, if you're creating a service where the user will specify ```type: myservice``` in their service definition, you would create a directory named ```lib/services/myservice```.
+1. Create a new directory at ```src/services/<service_type>```, where <service_type> is the 'type' element that will be used for the service in the Handel file. For example, if you're creating a service where the user will specify ```type: myservice``` in their service definition, you would create a directory named ```src/services/myservice```.
 2. In that directory, create a file named ```index.js```. That file will be the entry point to your Service Deployer.
 3. In ```index.js```, implement the contract methods in the way that makes sense for the service you're implementing.
 4. Write tests for the Service Deployer in ```test/services/<service_type>/<service_type>-test.js```.
